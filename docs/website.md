@@ -44,6 +44,10 @@ python -X utf8 scripts/build_website.py
 
 安装包名称从 `pyproject.toml` 的版本生成，默认读取 `dist/ChemELLM-Codex-<版本>-windows-x64.zip` 和同目录 `SHA256SUMS.txt`，也可传入 `--installer`、`--checksums`。脚本检查页面版本、下载名称和实际哈希；上线前还需与 GitHub 已发布附件的 digest 核对。更新发行版本时同步修改页面版本和下载链接，不将安装 ZIP 的哈希写回安装包内的构建源码，避免构建输入与产物互相依赖。
 
+## ChemELLM2 独立插件
+
+首页 `#chem2` 展示独立工具版。构建前从 [ChemELLM2 Release](https://github.com/HuoHaYo/chemellm2/releases/tag/v0.3.0) 下载 Windows ZIP 到 `dist/`，也可用 `--chem2` 指定文件。升级时同步更新首页、此链接以及构建脚本的 `CHEM2` 和 `CHEM2_SHA256`，以公开附件摘要为准。独立校验文件为 `/downloads/ChemELLM2-SHA256SUMS.txt`。两个插件的安装包、版本和注册步骤分别维护。
+
 ## 服务器与发布
 
 服务器已安装 Nginx、Docker 和 `/opt/chemellm-acme/run-certbot.sh`。本机 SSH 配置和公钥指纹保存在被 Git 忽略的 `data/deployment/ssh_config` 与 `known_hosts`，私钥仍使用本机既有 SSH 密钥。旧项目仅作为连接信息的迁移来源；当前站点运行和后续维护不依赖旧仓库。不要提交 SSH 本机配置、私钥、运行数据或标准原文。

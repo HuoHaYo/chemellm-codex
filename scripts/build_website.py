@@ -13,6 +13,8 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
 INSTALLER = f"ChemELLM-Codex-{VERSION}-windows-x64.zip"
+CHEM2 = "ChemELLM2-0.3.0-windows-x64.zip"
+CHEM2_SHA256 = "f3c1b78ed38ca03105acd04086f497d78ba56f046c4b38bc0eead646107c3724"
 PUBLIC_FILES = ("index.html", "styles.css", "app.js", "theme.js", "favicon.svg", "robots.txt", "sitemap.xml",
                 "showcase.css", "showcase.js", "model-viewer.js", "pfd-viewer.js",
                 "showcase/fr2023/index.html", "showcase/fr2023/pfd.html", "showcase/tianzheng/index.html",
@@ -47,6 +49,8 @@ def main() -> None:
     parser.add_argument("--installer", type=Path, default=ROOT / "dist" / INSTALLER)
     parser.add_argument("--checksums", type=Path, help="Release SHA256SUMS.txt; defaults to the installer's directory")
     parser.add_argument("--output", type=Path, default=ROOT / "output" / "deployment" / "website.tar.gz")
+    parser.add_argument("--chem2", type=Path, default=ROOT / "dist" / CHEM2,
+                        help="Verified ChemELLM2 ZIP from its independent GitHub release")
     args = parser.parse_args()
     if args.installer.name != INSTALLER:
         raise SystemExit(f"Expected installer for this website version: {INSTALLER}")
@@ -64,6 +68,13 @@ def main() -> None:
         raise SystemExit("Website version and installer links must match the package")
     public[f"downloads/{INSTALLER}"] = installer
     public["downloads/SHA256SUMS.txt"] = f"{installer_sha256}  {INSTALLER}\n".encode()
+    chem2 = args.chem2.read_bytes()
+    if args.chem2.name != CHEM2 or hashlib.sha256(chem2).hexdigest() != CHEM2_SHA256:
+        raise SystemExit("ChemELLM2 installer differs from the published release")
+    if f"/downloads/{CHEM2}".encode() not in public["index.html"]:
+        raise SystemExit("Missing ChemELLM2 download link")
+    public[f"downloads/{CHEM2}"] = chem2
+    public["downloads/ChemELLM2-SHA256SUMS.txt"] = f"{CHEM2_SHA256}  {CHEM2}\n".encode()
     hashes = "".join(f"{hashlib.sha256(data).hexdigest()}  {name}\n" for name, data in sorted(public.items()))
     files = {f"public/{name}": data for name, data in public.items()}
     files["SHA256SUMS"] = hashes.encode()

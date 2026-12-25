@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafafa">
-  <meta name="description" content="ChemELLM 是面向 Codex 的化工计算、设计与模拟插件。下载 v0.7.3 Windows 安装包，按需启用 Blender、FreeCAD、DWSIM、Vega 和 QElectroTech MCP。">
+  <meta name="description" content="ChemELLM 是面向 Codex 的化工计算、设计与模拟插件。下载 ChemELLM 或独立工具插件 ChemELLM2，连接 Aspen Plus、HYSYS、DWSIM 和 AutoCAD。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ChemELLM · 让化工想法，成为工程方案">
   <meta property="og:description" content="在 Codex 中计算物性、设计设备、模拟工艺流程。从技术构思到方案比较，生成流程图、三维模型与设计报告。">
@@ -42,7 +42,7 @@
           <p class="hero-kicker">CHEMICAL ENGINEERING × CODEX</p>
           <h1>让化工想法，<br><span class="highlight">成为工程方案。</span></h1>
           <p class="hero-description">在 Codex 中计算物性、设计设备、模拟工艺流程。<br class="desktop-break">从技术构思到方案比较，生成流程图、三维模型与设计报告。</p>
-          <div class="hero-actions"><a class="button" href="/downloads/ChemELLM-Codex-0.7.3-windows-x64.zip" download>下载 Windows 版 <span aria-hidden="true">↓</span></a><a class="text-link" href="#capabilities">查看功能 <span aria-hidden="true">↗</span></a></div>
+          <div class="hero-actions"><a class="button" href="/downloads/ChemELLM-Codex-0.7.3-windows-x64.zip" download>下载 ChemELLM <span aria-hidden="true">↓</span></a><a class="text-link" href="#chem2">了解 ChemELLM2 <span aria-hidden="true">↗</span></a></div>
           <p class="download-note">Windows 10 / 11 · x64 · 需先安装并登录 Codex</p>
           <div class="hero-principles"><span><i aria-hidden="true">✓</i> 物性与设备计算</span><span><i aria-hidden="true">✓</i> 工艺模拟与比较</span><span><i aria-hidden="true">✓</i> 图纸与三维表达</span></div>
         </div>
@@ -81,6 +81,27 @@
         </div>
       </div>
     </div>
+
+    <section class="section start-section" id="chem2" aria-labelledby="chem2-title">
+      <div class="container start-grid">
+        <div class="start-copy">
+          <p class="eyebrow"><span></span> STANDALONE MCP / v0.3.0</p>
+          <h2 id="chem2-title">ChemELLM2</h2>
+          <p>直接调用 30 个化工工具，无需先建项目。算物性、拟合实验数据，或把模拟结果画成工艺图。需要分阶段管理项目时，可选用 <a class="text-link" href="#start">ChemELLM Codex ↗</a>。</p>
+          <a class="button" href="/downloads/ChemELLM2-0.3.0-windows-x64.zip" download>下载 ChemELLM2 v0.3.0 <span aria-hidden="true">↓</span></a>
+          <div class="download-links"><a href="/downloads/ChemELLM2-SHA256SUMS.txt">SHA256 校验</a><span>·</span><a href="https://github.com/HuoHaYo/chemellm2">GitHub 源码 ↗</a><span>·</span><a href="https://github.com/HuoHaYo/chemellm2/releases/tag/v0.3.0">发行说明 ↗</a></div>
+          <p class="install-note">Windows x64 · Python 3.12 · 可独立安装</p>
+        </div>
+        <div class="installation">
+          <ol class="install-steps">
+            <li><span>1</span><div><h3>计算与模拟</h3><p>估算换热面积、分析管路压降，连接 Aspen Plus、HYSYS 或 DWSIM，修改工况并求解稳态流程。</p></div></li>
+            <li><span>2</span><div><h3>出图与交付</h3><p>用 AutoCAD 绘制流程图，导出 DWG、DXF 或 PDF。用 FreeCAD 建模，用 QElectroTech 检查接线。外部软件及许可需另备。</p></div></li>
+            <li><span>3</span><div><h3>安装与注册</h3><p>完整解压后运行 <code>INSTALL.cmd</code>。检查通过后，按指南在 Codex 注册 ChemELLM2，再开启新会话。</p></div></li>
+          </ol>
+          <a class="guide-link" href="https://github.com/HuoHaYo/chemellm2#readme">查看 ChemELLM2 安装与注册指南 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
 
     <section class="section capabilities" id="capabilities">
       <div class="container">
